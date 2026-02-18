@@ -1,5 +1,4 @@
-node_modules/
-node_modules/
-notes-app-front/node_modules/
+﻿node_modules/
 db/notes.db
 .env
+
