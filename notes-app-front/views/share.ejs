@@ -1,0 +1,56 @@
+﻿<% extend('layout') %>
+<div class="page">
+  <h1>Partager la note</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+
+  <section class="card">
+    <h2>Ajouter un membre</h2>
+    <form action="/notes/<%= noteId %>/share/add" method="post" class="form-inline">
+      <input type="email" name="email" placeholder="Email" required />
+      <select name="role" required>
+        <option value="reader">Reader</option>
+        <option value="editor">Editor</option>
+      </select>
+      <button class="primary" type="submit">Ajouter</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Membres</h2>
+    <% if (!members.length) { %>
+      <div class="empty">Aucun membre</div>
+    <% } %>
+    <ul class="member-list">
+      <% members.forEach(function(m) { %>
+        <li>
+          <div>
+            <strong><%= m.email %></strong>
+            <span class="badge"><%= m.role %></span>
+          </div>
+          <div class="actions">
+            <% if (m.role !== 'owner') { %>
+              <form action="/notes/<%= noteId %>/share/update" method="post" class="inline">
+                <input type="hidden" name="userId" value="<%= m.id %>" />
+                <select name="role">
+                  <option value="reader" <%= m.role === 'reader' ? 'selected' : '' %>>Reader</option>
+                  <option value="editor" <%= m.role === 'editor' ? 'selected' : '' %>>Editor</option>
+                </select>
+                <button class="secondary" type="submit">Modifier</button>
+              </form>
+              <form action="/notes/<%= noteId %>/share/remove" method="post" class="inline">
+                <input type="hidden" name="userId" value="<%= m.id %>" />
+                <button class="danger" type="submit">Retirer</button>
+              </form>
+            <% } else { %>
+              <span class="muted">Owner</span>
+            <% } %>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <a class="secondary" href="/notes/<%= noteId %>">Retour</a>
+</div>

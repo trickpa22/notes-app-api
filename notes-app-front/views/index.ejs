@@ -1,0 +1,53 @@
+﻿<% extend('layout') %>
+<div class="notes-layout">
+  <aside class="notes-list">
+    <div class="list-header">
+      <a class="primary" href="/notes/new">Nouvelle note</a>
+    </div>
+    <ul class="list">
+      <% if (!notes.length) { %>
+        <li class="empty">Aucune note</li>
+      <% } %>
+      <% notes.forEach(function(note) { %>
+        <li class="list-item <%= selected && selected.id === note.id ? 'active' : '' %>">
+          <a href="/?id=<%= note.id %>">
+            <div class="item-title">
+              <%= note.title %>
+              <% if (note.is_locked) { %>
+                <span class="lock">&#128274;</span>
+              <% } %>
+            </div>
+            <div class="item-preview">
+              <%= note.content ? note.content.slice(0, 70) : 'Note verrouillee' %>
+            </div>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </aside>
+
+  <section class="note-detail">
+    <% if (!selected) { %>
+      <div class="empty">Selectionne une note.</div>
+    <% } else { %>
+      <div class="note-header">
+        <h2><%= selected.title %></h2>
+        <div class="actions">
+          <a class="secondary" href="/notes/<%= selected.id %>/edit">Editer</a>
+          <% if (selected.is_locked) { %>
+            <a class="secondary" href="/notes/<%= selected.id %>/unlock">Deverrouiller</a>
+          <% } else { %>
+            <a class="secondary" href="/notes/<%= selected.id %>/lock">Verrouiller</a>
+          <% } %>
+          <% if (selected.role === 'owner') { %>
+            <a class="secondary" href="/notes/<%= selected.id %>/share">Partager</a>
+          <% } %>
+          <form action="/notes/<%= selected.id %>/delete" method="post" class="inline">
+            <button class="danger" type="submit">Supprimer</button>
+          </form>
+        </div>
+      </div>
+      <pre class="note-content"><%= selected.content %></pre>
+    <% } %>
+  </section>
+</div>

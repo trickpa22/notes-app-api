@@ -1,0 +1,14 @@
+﻿<% extend('layout') %>
+<div class="auth-card">
+  <h1>Connexion</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form action="/login" method="post" class="form">
+    <label>Email</label>
+    <input type="email" name="email" required />
+    <label>Mot de passe</label>
+    <input type="password" name="password" required />
+    <button type="submit" class="primary">Se connecter</button>
+  </form>
+</div>

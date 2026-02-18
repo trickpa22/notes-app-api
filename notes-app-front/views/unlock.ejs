@@ -1,0 +1,15 @@
+﻿<% extend('layout') %>
+<div class="page">
+  <h1>Deverrouiller la note</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form action="/notes/<%= noteId %>/unlock" method="post" class="form">
+    <label>PIN</label>
+    <input type="password" name="pin" required />
+    <div class="actions">
+      <button class="primary" type="submit">Deverrouiller</button>
+      <a class="secondary" href="/">Annuler</a>
+    </div>
+  </form>
+</div>

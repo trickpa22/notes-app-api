@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title || 'Notes' %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">Notes</div>
+        <% if (typeof showLogout === 'undefined' || showLogout) { %>
+          <form action="/logout" method="post" class="logout-form">
+            <button class="link-button" type="submit">Logout</button>
+          </form>
+        <% } %>
+      </header>
+      <main class="content">
+        <%- content %>
+      </main>
+    </div>
+    <script src="/js/shortcuts.js"></script>
+  </body>
+</html>
+

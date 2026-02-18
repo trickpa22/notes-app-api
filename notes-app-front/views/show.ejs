@@ -1,0 +1,22 @@
+﻿<% extend('layout') %>
+<div class="page">
+  <div class="note-header">
+    <h1><%= note.title %></h1>
+    <div class="actions">
+      <a class="secondary" href="/notes/<%= note.id %>/edit">Editer</a>
+      <% if (note.is_locked) { %>
+        <a class="secondary" href="/notes/<%= note.id %>/unlock">Deverrouiller</a>
+      <% } else { %>
+        <a class="secondary" href="/notes/<%= note.id %>/lock">Verrouiller</a>
+      <% } %>
+      <% if (note.role === 'owner') { %>
+        <a class="secondary" href="/notes/<%= note.id %>/share">Partager</a>
+      <% } %>
+      <form action="/notes/<%= note.id %>/delete" method="post" class="inline">
+        <button class="danger" type="submit">Supprimer</button>
+      </form>
+    </div>
+  </div>
+  <pre class="note-content"><%= note.content %></pre>
+  <a class="secondary" href="/">Retour</a>
+</div>

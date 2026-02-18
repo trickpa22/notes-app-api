@@ -1,0 +1,17 @@
+﻿<% extend('layout') %>
+<div class="page">
+  <h1>Editer note</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form action="/notes/<%= note.id %>" method="post" class="form">
+    <label>Titre</label>
+    <input type="text" name="title" required minlength="2" value="<%= note.title %>" />
+    <label>Contenu</label>
+    <textarea name="content" rows="10" required><%= note.content %></textarea>
+    <div class="actions">
+      <button class="primary" type="submit">Sauvegarder</button>
+      <a class="secondary" href="/notes/<%= note.id %>">Annuler</a>
+    </div>
+  </form>
+</div>
